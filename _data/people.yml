@@ -113,3 +113,15 @@ echarno:
   first_name: Emilia
   last_name: Charno
   affiliation: MIT
+
+hholloway:
+  type: collaborator
+  first_name: Hannah
+  last_name: Holloway
+  affiliation: TechEquity Collaborative
+
+dgeller:
+  type: collaborator
+  first_name: Daniel
+  last_name: Geller
+  affiliation: TechEquity Collaborative
