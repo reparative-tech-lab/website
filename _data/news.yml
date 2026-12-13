@@ -1,3 +1,16 @@
+# Lab news, shown in the "News" section of the homepage.
+# To add an item, copy a block below. Order doesn't matter: newest shows first.
+#   date: YYYY-MM-DD
+#   desc: one or two sentences (Markdown works, e.g. [link text](https://...))
+
+- date: 2026-12-09
+  desc: >
+    Wonyoung So has been selected as a 2027 [SSRC Just Tech Fellow](https://just-tech.ssrc.org/our-network/wonyoung-so/).
+
+- date: 2026-06-10
+  desc: >
+    Wonyoung So received a TVLife Grant from the Taubman College of Architecture and Urban Planning.
+
 - date: 2025-08-25
   desc: >
-    The website has been launched! 
+    The website has been launched!

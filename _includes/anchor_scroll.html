@@ -1,0 +1,70 @@
+<script>
+  // Smooth scrolling for in-page menu links, landing each section title just below the header.
+  (function() {
+    var GAP = 16;       // space between header and section title, in px
+    var DURATION = 700; // ms
+    var frame = null;
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
+
+    // Recomputed on every frame: the header changes height while the page scrolls.
+    function targetY(section) {
+      var title = section.querySelector('h1') || section;
+      var header = document.getElementById('site-header') || document.querySelector('header');
+      var y = title.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - GAP;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(y, max));
+    }
+
+    function scrollToSection(section, smooth) {
+      stop();
+      var startY = window.scrollY;
+      var startTime = null;
+      var duration = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? DURATION : 0;
+
+      frame = requestAnimationFrame(function step(now) {
+        if (startTime === null) startTime = now;
+        var t = duration ? Math.min((now - startTime) / duration, 1) : 1;
+        var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo({ top: startY + (targetY(section) - startY) * eased, behavior: 'instant' });
+        // Keep correcting briefly after arrival so the header can finish resizing.
+        frame = now - startTime < duration + 300 ? requestAnimationFrame(step) : null;
+      });
+    }
+
+    function sectionFor(hash) {
+      return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    }
+
+    function closeMobileMenu() {
+      var toggle = document.getElementById('menu-toggle');
+      if (toggle && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var link = e.target.closest('a[href*="#"]');
+      if (!link || link.target === '_blank' || link.pathname !== location.pathname || link.host !== location.host) return;
+      var section = sectionFor(link.hash);
+      if (!section) return;
+      e.preventDefault();
+      closeMobileMenu();
+      if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+      scrollToSection(section, true);
+    });
+
+    // Arriving from another page (e.g. a work page) with #section in the URL.
+    window.addEventListener('load', function() {
+      var section = sectionFor(location.hash);
+      if (section) scrollToSection(section, false);
+    });
+
+    // Let the visitor take over at any time.
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(type) {
+      window.addEventListener(type, stop, { passive: true });
+    });
+  })();
+</script>

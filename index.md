@@ -28,6 +28,11 @@ title: Reparative Technology Lab
         @media (max-width: 768px) {
           #rt-logo-text { font-size: 120px; }
         }
+        /* soft halo in the page colour so the background threads never run into the letters */
+        #hero p, #hero-wrap section :is(h1, h2, p), #site-header #primary-nav a {
+          text-shadow: 0 0 3px #FBFCF4, 0 0 3px #FBFCF4, 0 0 6px #FBFCF4, 0 0 6px #FBFCF4,
+                       0 0 12px #FBFCF4, 0 0 12px #FBFCF4, 0 0 20px #FBFCF4;
+        }
       </style>
 
       <!-- Header over Image -->
@@ -51,6 +56,9 @@ title: Reparative Technology Lab
 
                     <li>
                       <a href="{{ '/#our-approach' | relative_url }}" class="text-[#2A2020] text-lg font-bold hover:text-gray-500">Our Approach</a>
+                    </li>
+                    <li>
+                      <a href="{{ '/#news' | relative_url }}" class="text-[#2A2020] text-lg font-bold hover:text-gray-500">News</a>
                     </li>
                     <li>
                       <a href="{{ '/#our-work' | relative_url }}" class="text-[#2A2020] text-lg font-bold  hover:text-gray-500">Our Work</a>
@@ -99,7 +107,8 @@ title: Reparative Technology Lab
          Hero interactive background — "Stitching the City"
          Urban data nodes connected by repair threads.
          Mouse hover: kintsugi-gold shimmer heals nearby connections.
-         Click / tap: repair wave ripples outward from touch point.
+         Click / tap: repair wave ripples outward and leaves the threads
+         it passes mended in gold.
          ============================================================ */
       (function() {
         var heroWrap = document.getElementById('hero-wrap');
@@ -119,12 +128,17 @@ title: Reparative Technology Lab
         var resizeTimer;
 
         var CELL, MAX_DIST, MOUSE_RADIUS;
+        var MEND_CORE, MEND_REACH;   /* px from the click: fully mended, then fading out */
+        var MEND_ALPHA;
 
         function cfg() {
           var mobile = window.innerWidth < 768;
           CELL = mobile ? 110 : 80;
           MAX_DIST = CELL * 1.65;
           MOUSE_RADIUS = mobile ? 120 : 195;
+          MEND_CORE  = mobile ? 100 : 180;
+          MEND_REACH = mobile ? 260 : 440;
+          MEND_ALPHA = mobile ? 0.45 : 0.65;   /* softer where text overlaps */
         }
 
         function buildGrid() {
@@ -139,7 +153,8 @@ title: Reparative Technology Lab
               nodes.push({
                 x: (c + 0.5) * CELL + (Math.random() * 2 - 1) * CELL * 0.44,
                 y: (r + 0.5) * CELL + (Math.random() * 2 - 1) * CELL * 0.44,
-                phase: Math.random() * Math.PI * 2
+                phase: Math.random() * Math.PI * 2,
+                mend: 0, shown: 0
               });
             }
           }
@@ -155,7 +170,8 @@ title: Reparative Technology Lab
                   repair: 0.12 + Math.random() * 0.58,
                   rest:   0.22 + Math.random() * 0.46,
                   phase:  Math.random() * Math.PI * 2,
-                  lit: 0
+                  lit: 0,
+                  mend: 0, shown: 0
                 });
               }
             }
@@ -163,6 +179,8 @@ title: Reparative Technology Lab
         }
 
         function resize() {
+          /* keep the repairs when the size is unchanged (e.g. mobile toolbar resize) */
+          if (heroWrap.offsetWidth === W && heroWrap.offsetHeight === H) return;
           W = canvas.width  = heroWrap.offsetWidth;
           H = canvas.height = heroWrap.offsetHeight;
           buildGrid();
@@ -172,6 +190,10 @@ title: Reparative Technology Lab
           new IntersectionObserver(function(entries) {
             running = entries[0].isIntersecting;
           }, { threshold: 0 }).observe(heroWrap);
+        }
+
+        function mendAt(dist) {
+          return Math.max(0, Math.min(1, (MEND_REACH - dist) / (MEND_REACH - MEND_CORE)));
         }
 
         function draw(ts) {
@@ -184,12 +206,19 @@ title: Reparative Technology Lab
             wv.a  *= 0.963;
             if (wv.a < 0.007) { waves.splice(wi, 1); continue; }
 
+            for (var i = 0; i < nodes.length; i++) {
+              var n = nodes[i];
+              var nd = Math.sqrt((n.x - wv.x) * (n.x - wv.x) + (n.y - wv.y) * (n.y - wv.y));
+              if (nd <= wv.r) n.mend = Math.max(n.mend, mendAt(nd));
+            }
+
             for (var i = 0; i < edges.length; i++) {
               var e = edges[i];
               var na = nodes[e.a], nb = nodes[e.b];
               var ecx = (na.x + nb.x) * 0.5, ecy = (na.y + nb.y) * 0.5;
               var dd = Math.sqrt((ecx - wv.x) * (ecx - wv.x) + (ecy - wv.y) * (ecy - wv.y));
               var ring = Math.abs(dd - wv.r);
+              if (dd <= wv.r) e.mend = Math.max(e.mend, mendAt(dd));
               if (ring < 38) {
                 var fi = (1 - ring / 38) * wv.a;
                 e.repair = Math.min(1, e.repair + fi * 0.20);
@@ -226,7 +255,9 @@ title: Reparative Technology Lab
             alpha = Math.max(0, Math.min(0.23, alpha));
 
             /* thread grows outward from center as repair increases */
+            e.shown += (e.mend - e.shown) * 0.06;
             var t  = 0.32 + e.repair * 0.68;
+            t += (1 - t) * e.shown;   /* mended threads reconnect fully */
             var hx = (nb.x - na.x) * (1 - t) * 0.5;
             var hy = (nb.y - na.y) * (1 - t) * 0.5;
             var x1 = na.x + hx, y1 = na.y + hy;
@@ -239,6 +270,16 @@ title: Reparative Technology Lab
             ctx.strokeStyle = 'rgba(102,69,69,' + alpha.toFixed(3) + ')';
             ctx.lineWidth   = 0.5 + e.lit * 0.95;
             ctx.stroke();
+
+            /* lasting kintsugi seam left by a click */
+            if (e.shown > 0.01) {
+              ctx.beginPath();
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(x2, y2);
+              ctx.strokeStyle = 'rgba(176,124,52,' + (e.shown * (MEND_ALPHA + shimmer * 3)).toFixed(3) + ')';
+              ctx.lineWidth   = 0.6 + e.shown * 1.1;
+              ctx.stroke();
+            }
 
             /* kintsugi gold shimmer for lit threads */
             if (e.lit > 0.07) {
@@ -270,6 +311,14 @@ title: Reparative Technology Lab
             ctx.fillStyle = 'rgba(102,69,69,' + Math.min(0.38, Math.max(0, alpha)).toFixed(3) + ')';
             ctx.fill();
 
+            n.shown += (n.mend - n.shown) * 0.06;
+            if (n.shown > 0.01) {
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, 1.4 + n.shown * 2, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(102,69,69,' + (n.shown * 0.75).toFixed(3) + ')';
+              ctx.fill();
+            }
+
             if (mi > 0.18) {
               ctx.beginPath();
               ctx.arc(n.x, n.y, r * 3.0, 0, Math.PI * 2);
@@ -284,8 +333,8 @@ title: Reparative Technology Lab
             var wv = waves[wi];
             ctx.beginPath();
             ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(193,149,88,' + (wv.a * 0.17).toFixed(3) + ')';
-            ctx.lineWidth   = 1.1;
+            ctx.strokeStyle = 'rgba(193,149,88,' + (wv.a * 0.6).toFixed(3) + ')';
+            ctx.lineWidth   = 2;
             ctx.stroke();
           }
         }
@@ -364,6 +413,24 @@ title: Reparative Technology Lab
       </div>
     </section>
 
+    <!-- News Section (edit _data/news.yml to update) -->
+    <section id="news" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-3">
+          <h1 class="text-[#664545] text-xl font-bold">News</h1>
+        </div>
+        <ul class="lg:col-span-9">
+          {% assign news_items = site.data.news | sort: "date" | reverse %}
+          {% for item in news_items %}
+            <li class="grid grid-cols-1 md:grid-cols-9 gap-1 md:gap-5 border-t border-[#BBBBBB] py-3">
+              <time class="md:col-span-2 text-gray-500 text-base" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time>
+              <div class="news-desc md:col-span-7 text-[#2A2020] text-lg leading-[1.25]">{{ item.desc | markdownify }}</div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
     <!-- Our Work Section -->
     <section id="our-work" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:py-8">
     <!-- Title and Filter Row -->
@@ -432,10 +499,14 @@ title: Reparative Technology Lab
               <div class="mb-4">
                 <a href="{{ url }}" class="block">
                   {% capture work_thumb %}/imgs/works/{{ work.slug }}/{{ work.images.first }}{% endcapture %}
-                  <img src="{{ work_thumb | relative_url }}" alt="{{ work.title }}" class="w-full object-cover rounded">
+                  <img src="{{ work_thumb | relative_url }}" alt="{{ work.title }}" class="w-full aspect-[3/2] object-contain rounded">
                 </a>
               </div>
             {% endif %}
+            
+            <h3 class="text-[#2A2020] text-base md:text-xl font-bold mb-2 capitalize" style="line-height: 1.25;">
+              <a href="{{ url }}" class="hover:text-gray-500">{{ work.title }}</a>
+            </h3>
             
             <!-- Research Theme Buttons -->
             {% if work.research_themes %}
@@ -448,10 +519,6 @@ title: Reparative Technology Lab
                 {% endfor %}
               </div>
             {% endif %}
-            
-            <h3 class="text-[#2A2020] text-base md:text-xl font-bold mb-2 capitalize" style="line-height: 1.25;">
-              <a href="{{ url }}" class="hover:text-gray-500">{{ work.title }}</a>
-            </h3>
             
             <!-- Visit Website Link -->
             {% if work.website %}
@@ -655,17 +722,21 @@ title: Reparative Technology Lab
 
           // when below hero-wrap bottom, switch to fixed (sticky within hero might release at its boundary)
           var containerClasses = ['w-full','px-3','sm:px-6','md:px-8','lg:px-10','xl:px-12','2xl:px-16','3xl:px-24','4xl:px-32','mx-auto','max-w-[92rem]','2xl:max-w-[110rem]','3xl:max-w-[128rem]','4xl:max-w-[144rem]'];
-          if (scrollY + 1 >= heroWrapBottom) {
+          // switch where the sticky header would otherwise start sliding away
+          if (scrollY + 1 >= heroWrapBottom - header.offsetHeight) {
             header.classList.add('fixed');
             header.classList.remove('sticky');
             header.classList.remove('bg-transparent');
             header.classList.add('bg-[#FBFCF4]');
+            // hold the header's place so content doesn't jump when it leaves the flow
+            if (heroWrap) { heroWrap.style.paddingTop = header.offsetHeight + 'px'; }
             if (siteHeaderInner) { containerClasses.forEach(function(cls){ siteHeaderInner.classList.add(cls); }); }
           } else {
             header.classList.remove('fixed');
             header.classList.add('sticky');
             header.classList.remove('bg-[#FBFCF4]');
             header.classList.add('bg-transparent');
+            if (heroWrap) { heroWrap.style.paddingTop = ''; }
             if (siteHeaderInner) { containerClasses.forEach(function(cls){ siteHeaderInner.classList.remove(cls); }); }
           }
         }
