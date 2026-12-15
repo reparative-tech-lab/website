@@ -84,6 +84,56 @@ body {
   }
 }
 
+/* Sans serif for interface elements (filters, search, card links and metadata).
+   Headings and body text stay in ABC Marist. */
+.research-theme-btn,
+.tag-btn,
+#search-input,
+.work-meta,
+.work-authors,
+.team-title,
+.team-affiliation,
+.footer-meta {
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* Slightly smaller than the Tailwind text-sm these elements carry */
+.research-theme-btn,
+.tag-btn,
+.work-meta a,
+.work-meta p {
+  font-size: 13px;
+}
+
+/* Author names and affiliations on work pages */
+.work-authors span.font-medium {
+  font-size: 15px;
+}
+
+.work-authors span.text-sm {
+  font-size: 13px;
+}
+
+/* Team member role and affiliation */
+.team-title {
+  font-size: 15px;
+}
+
+.team-affiliation {
+  font-size: 13px;
+}
+
+.footer-meta {
+  font-size: 15px;
+}
+
+/* Desktop only: iOS zooms the page when focusing an input under 16px */
+@media (min-width: 768px) {
+  #search-input {
+    font-size: 14px;
+  }
+}
+
 /* Active state for research theme and tag filter buttons */
 .research-theme-btn.selected,
 .tag-btn.selected {

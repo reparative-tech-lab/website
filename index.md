@@ -441,7 +441,7 @@ title: Reparative Technology Lab
         
         
             <div class="relative">
-              <svg class="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[#664545]" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <svg class="pointer-events-none absolute left-0 inset-y-0 my-auto text-[#664545]" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
               </svg>
@@ -522,7 +522,7 @@ title: Reparative Technology Lab
             
             <!-- Visit Website Link -->
             {% if work.website %}
-              <div class="mb-2">
+              <div class="work-meta mb-2">
                 <a href="{{ work.website }}" class="text-grat-400 hover:text-gray-500 text-sm transition-colors" target="_blank">
                   Visit Website →
                 </a>
@@ -531,7 +531,7 @@ title: Reparative Technology Lab
             
             <!-- Publisher and DOI for articles -->
             {% if work.bibtex and work.bibtex.type == 'article' %}
-              <div class="mb-2">
+              <div class="work-meta mb-2">
                 {% if work.publisher %}
                   <p class="text-[#2A2020] text-sm">{{ work.publisher }}</p>
                 {% endif %}
@@ -595,8 +595,8 @@ title: Reparative Technology Lab
               {% else %}
                 <h3 class="text-[#2A2020] text-xl md:text-xl font-bold mb-2">{{person.first_name}} {{person.last_name}}</h3>
               {% endif %}
-              <p class="text-[#2A2020] text-lg md:text-base">{{person.title}}</p>
-              <p class="text-gray-500 text-lg md:text-sm">{{person.affiliation}}</p>
+              <p class="team-title text-[#2A2020]">{{person.title}}</p>
+              <p class="team-affiliation text-gray-500">{{person.affiliation}}</p>
             </div>
             
             <!-- Description (5 columns on desktop, full width on mobile) -->
