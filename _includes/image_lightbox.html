@@ -1,0 +1,83 @@
+<style>
+  .lightbox-trigger { cursor: zoom-in; }
+  .lightbox-trigger:focus-visible { outline: 3px solid #664545; outline-offset: -3px; }
+
+  /* No page scrolling while the photo is open; the gutter keeps the layout from shifting */
+  html:has(#lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+  #lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 4rem 1rem;
+    border: 0;
+    /* The page background color, see-through so the blurred page shows */
+    background: rgba(251, 252, 244, 0.75);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  #lightbox::backdrop { background: transparent; }
+  #lightbox[open] { display: flex; flex-direction: column; }
+  /* The stage takes the space the caption leaves; the photo is centered in it */
+  #lightbox .stage { position: relative; flex: 1; min-height: 0; }
+  /* White behind the photo so transparent PNGs have a clean ground */
+  #lightbox img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; background: #FFF; }
+  #lightbox p { margin: 1rem auto 0; max-width: 48rem; color: #2A2020; text-align: center; }
+  #lightbox button {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: #2A2020;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+</style>
+
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button type="button" aria-label="Close">✕</button>
+  <div class="stage"><img alt=""></div>
+  <p hidden></p>
+</dialog>
+
+<script>
+  // Click a photo to view it large. Esc is handled natively by <dialog>.
+  (function() {
+    var dialog = document.getElementById('lightbox');
+    var large = dialog.querySelector('img');
+    var stage = dialog.querySelector('.stage');
+    var label = dialog.querySelector('p');
+    var opener = null;
+
+    document.querySelectorAll('.lightbox-trigger').forEach(function(trigger) {
+      trigger.addEventListener('click', function() {
+        var img = trigger.querySelector('img');
+        opener = trigger;
+        large.src = img.currentSrc || img.src;
+        large.alt = img.alt;
+        var figure = trigger.closest('figure');
+        var caption = figure && figure.querySelector('figcaption');
+        label.textContent = caption ? caption.textContent : '';
+        label.hidden = !caption;
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('button').addEventListener('click', function() {
+      dialog.close();
+    });
+
+    // Only clicks on the empty area land on the dialog or the stage
+    dialog.addEventListener('click', function(e) {
+      if (e.target === dialog || e.target === stage) dialog.close();
+    });
+
+    // Safari doesn't focus buttons on click, so restore focus explicitly
+    dialog.addEventListener('close', function() {
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  })();
+</script>
