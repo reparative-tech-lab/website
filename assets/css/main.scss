@@ -206,6 +206,12 @@ body {
   margin-bottom:10px;
 }
 
+/* Work page text: a step up from Tailwind's text-lg, with tighter leading */
+#abstract-desc {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   #people .pure-u-1 {
