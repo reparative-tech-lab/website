@@ -69,7 +69,7 @@ body {
   background-color: #2C2825; /* still over the dark hero */
 }
 
-#site-header.is-shrunk.fixed {
+#site-header.is-shrunk.is-light {
   background-color: #FBFCF4;
 }
 
@@ -244,7 +244,7 @@ body {
 }
 
 /* on the dark hero a dark underline would vanish */
-#site-header:not(.fixed) #primary-nav a:hover {
+#site-header:not(.is-light) #primary-nav a:hover {
   text-decoration-color: rgba(255, 255, 255, 0.5);
 }
 

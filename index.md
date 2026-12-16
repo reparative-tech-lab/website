@@ -34,9 +34,9 @@ title: Reparative Technology Lab
                        0 0 10px #2C2825;
         }
         /* once the header leaves the dark hero it sits on cream, so return to dark */
-        #site-header.fixed #primary-nav a { text-shadow: none; color: #2C2825; }
-        #site-header.fixed #rt-logo-text { color: #2C2825; }
-        #site-header.fixed #menu-toggle svg { color: #2C2825; }
+        #site-header.is-light #primary-nav a { text-shadow: none; color: #2C2825; }
+        #site-header.is-light #rt-logo-text { color: #2C2825; }
+        #site-header.is-light #menu-toggle svg { color: #2C2825; }
       </style>
 
       <!-- Header over Image -->
@@ -753,6 +753,9 @@ title: Reparative Technology Lab
             logoText.style.fontSize = fontSize + 'px';
           }
 
+          // stay dark until the hero has scrolled completely past the top edge
+          header.classList.toggle('is-light', scrollY >= heroWrapBottom);
+
           // when below hero-wrap bottom, switch to fixed (sticky within hero might release at its boundary)
           var containerClasses = ['w-full','px-1.5','sm:px-6','md:px-8','lg:px-10','xl:px-12','2xl:px-16','3xl:px-24','4xl:px-32','mx-auto','max-w-[92rem]','2xl:max-w-[110rem]','3xl:max-w-[128rem]','4xl:max-w-[144rem]'];
           // switch where the sticky header would otherwise start sliding away
@@ -760,14 +763,12 @@ title: Reparative Technology Lab
             header.classList.add('fixed');
             header.classList.remove('sticky');
             header.classList.remove('bg-transparent');
-            header.classList.add('bg-[#FBFCF4]');
             // hold the header's place so content doesn't jump when it leaves the flow
             if (heroWrap) { heroWrap.style.paddingTop = header.offsetHeight + 'px'; }
             if (siteHeaderInner) { containerClasses.forEach(function(cls){ siteHeaderInner.classList.add(cls); }); }
           } else {
             header.classList.remove('fixed');
             header.classList.add('sticky');
-            header.classList.remove('bg-[#FBFCF4]');
             header.classList.add('bg-transparent');
             if (heroWrap) { heroWrap.style.paddingTop = ''; }
             if (siteHeaderInner) { containerClasses.forEach(function(cls){ siteHeaderInner.classList.remove(cls); }); }
