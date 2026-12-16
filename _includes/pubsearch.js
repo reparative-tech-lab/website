@@ -13,16 +13,16 @@ document.addEventListener('DOMContentLoaded', function() {
   // Helpers to style buttons
   function setActive(btn) {
     btn.classList.add('selected');
-    btn.classList.remove('border-[#BBBBBB]', 'bg-[#f3f4f6]', 'text-[#2A2020]');
-    btn.classList.remove('border-[#2A2020]', 'bg-[#2A2020]');
-    btn.classList.add('border-[#664545]', 'bg-[#664545]', 'text-white');
+    btn.classList.remove('border-[#BBBBBB]', 'bg-[#f3f4f6]', 'text-[#2C2825]');
+    btn.classList.remove('border-[#2C2825]', 'bg-[#2C2825]');
+    btn.classList.add('border-[#2C2825]', 'bg-[#2C2825]', 'text-white');
   }
 
   function setInactive(btn) {
     btn.classList.remove('selected');
-    btn.classList.remove('border-[#664545]', 'bg-[#664545]', 'text-white');
-    btn.classList.remove('border-[#2A2020]', 'bg-[#2A2020]');
-    btn.classList.add('border-[#BBBBBB]', 'bg-[#FBFCF4]', 'text-[#2A2020]');
+    btn.classList.remove('border-[#2C2825]', 'bg-[#2C2825]', 'text-white');
+    btn.classList.remove('border-[#2C2825]', 'bg-[#2C2825]');
+    btn.classList.add('border-[#BBBBBB]', 'bg-[#FBFCF4]', 'text-[#2C2825]');
   }
 
   // Build a mapping from Theme Title -> Theme Key using header buttons

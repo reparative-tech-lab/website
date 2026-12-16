@@ -4,9 +4,9 @@ home: true
 title: Reparative Technology Lab
 ---
 
-<div class="bg-[#FBFCF4]">
+<div class="bg-[#2C2825]">
 
-  <div class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] bg-[#FBFCF4]">
+  <div class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">
     <div id="hero-wrap" class="relative w-full">
 
       <!-- Image Background -->
@@ -20,7 +20,7 @@ title: Reparative Technology Lab
         #rt-logo-text {
           font-family: 'Tilt Prism', sans-serif;
           font-size: 340px;
-          color: #664545;
+          color: #FFF;
           font-variation-settings: 'XROT' 0, 'YROT' 0;
           line-height: 1;
           display: block;
@@ -28,15 +28,19 @@ title: Reparative Technology Lab
         @media (max-width: 768px) {
           #rt-logo-text { font-size: 120px; }
         }
-        /* soft halo in the page colour so the background threads never run into the letters */
+        /* soft halo in the hero colour so the background threads never run into the letters */
         #hero p, #hero-wrap section :is(h1, h2, p), #site-header #primary-nav a {
-          text-shadow: 0 0 3px #FBFCF4, 0 0 3px #FBFCF4, 0 0 6px #FBFCF4, 0 0 6px #FBFCF4,
-                       0 0 12px #FBFCF4, 0 0 12px #FBFCF4, 0 0 20px #FBFCF4;
+          text-shadow: 0 0 3px #2C2825, 0 0 3px #2C2825, 0 0 6px #2C2825, 0 0 6px #2C2825,
+                       0 0 10px #2C2825;
         }
+        /* once the header leaves the dark hero it sits on cream, so return to dark */
+        #site-header.fixed #primary-nav a { text-shadow: none; color: #2C2825; }
+        #site-header.fixed #rt-logo-text { color: #2C2825; }
+        #site-header.fixed #menu-toggle svg { color: #2C2825; }
       </style>
 
       <!-- Header over Image -->
-      <header id="site-header" class="sticky top-0 left-0 w-full z-20 bg-transparent text-[#2A2020] py-6">
+      <header id="site-header" class="sticky top-0 left-0 w-full z-20 bg-transparent text-white py-6">
           <div id="site-header-inner" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">   
 
             <div id="site-header-inner-fixed" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">   
@@ -47,7 +51,7 @@ title: Reparative Technology Lab
                       <span id="rt-logo-text">RT</span>
                     </a>
                     <button id="menu-toggle" class="lg:hidden ml-4 p-2 rounded" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#2A2020]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                       </svg>
                     </button>
@@ -55,16 +59,16 @@ title: Reparative Technology Lab
                   <ul id="primary-nav" class="lg:col-span-6 hidden lg:flex flex-col lg:flex-row lg:justify-end  space-y-1 lg:space-y-0 lg:space-x-8 lg:mt-0">
 
                     <li>
-                      <a href="{{ '/#our-approach' | relative_url }}" class="text-[#2A2020] text-lg font-bold hover:text-gray-500">Our Approach</a>
+                      <a href="{{ '/#our-approach' | relative_url }}" class="text-white text-lg font-bold hover:text-white">Our Approach</a>
                     </li>
                     <li>
-                      <a href="{{ '/#news' | relative_url }}" class="text-[#2A2020] text-lg font-bold hover:text-gray-500">News</a>
+                      <a href="{{ '/#news' | relative_url }}" class="text-white text-lg font-bold hover:text-white">News</a>
                     </li>
                     <li>
-                      <a href="{{ '/#our-work' | relative_url }}" class="text-[#2A2020] text-lg font-bold  hover:text-gray-500">Our Work</a>
+                      <a href="{{ '/#our-work' | relative_url }}" class="text-white text-lg font-bold  hover:text-white">Our Work</a>
                     </li>
                     <li>
-                      <a href="{{ '/#team' | relative_url }}" class="text-[#2A2020] text-lg font-bold hover:text-gray-500">Team</a>
+                      <a href="{{ '/#team' | relative_url }}" class="text-white text-lg font-bold hover:text-white">Team</a>
                     </li>
                   </ul>
                 </div>
@@ -75,8 +79,8 @@ title: Reparative Technology Lab
       <div id="hero" class="relative z-10 w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-5 md:py-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-7">
-            <p class="text-[#2A2020] text-3xl md:text-4xl">
-              <span class="text-[#664545] italic">The Reparative Technology Lab</span> studies urban technologies, collects data, and builds tools and visualizations to expose the inequities behind urban technologies and contribute to repairing the relationships by actively acknowledging and addressing past harms.
+            <p class="text-white text-3xl md:text-4xl">
+              <span class="text-white italic">The Reparative Technology Lab</span> studies urban technologies, collects data, and builds tools and visualizations to expose the inequities behind urban technologies and contribute to repairing the relationships by actively acknowledging and addressing past harms.
             </p>
           </div>
         </div>
@@ -86,7 +90,7 @@ title: Reparative Technology Lab
       <section class="relative z-10 w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:pt-8 md:pb-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-2">
           <div class="lg:col-span-12">
-            <h1 class="text-[#664545] text-xl font-bold">Research Themes</h1>
+            <h1 class="text-white text-xl font-bold">Research Themes</h1>
           </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -94,9 +98,9 @@ title: Reparative Technology Lab
           {% for theme_hash in site.data.research_theme %}
 
             {% assign theme = theme_hash[1] %}
-            <div class="lg:col-span-4 mb-4 lg:mb-0">
-              <h2 class="text-[#2A2020] text-xl md:text-xl font-bold mb-2">{{ theme.title }}</h2>
-              <p class="text-[#2A2020] text-xl">{{ theme.description }}</p>
+            <div class="lg:col-span-4 mb-4 lg:mb-0 border-t border-white/40 pt-3">
+              <h2 class="text-white text-xl md:text-xl font-bold mb-2">{{ theme.title }}</h2>
+              <p class="text-white text-xl">{{ theme.description }}</p>
             </div>
           {% endfor %}
         </div>
@@ -106,9 +110,9 @@ title: Reparative Technology Lab
       /* ============================================================
          Hero interactive background — "Stitching the City"
          Urban data nodes connected by repair threads.
-         Mouse hover: kintsugi-gold shimmer heals nearby connections.
+         Mouse hover: light shimmer heals nearby connections.
          Click / tap: repair wave ripples outward and leaves the threads
-         it passes mended in gold.
+         it passes mended in white.
          ============================================================ */
       (function() {
         var heroWrap = document.getElementById('hero-wrap');
@@ -184,12 +188,35 @@ title: Reparative Technology Lab
           W = canvas.width  = heroWrap.offsetWidth;
           H = canvas.height = heroWrap.offsetHeight;
           buildGrid();
+          buildMask();
         }
 
         if (window.IntersectionObserver) {
           new IntersectionObserver(function(entries) {
             running = entries[0].isIntersecting;
           }, { threshold: 0 }).observe(heroWrap);
+        }
+
+        /* soft-edged clearing behind each line of text, drawn once and then
+           cut out of every frame so the threads fade away around the words */
+        var mask = document.createElement('canvas');
+        function buildMask() {
+          if (!W || !H) return;
+          mask.width = W;
+          mask.height = H;
+          var m = mask.getContext('2d');
+          var base = heroWrap.getBoundingClientRect();
+          var range = document.createRange();
+          m.fillStyle = m.shadowColor = '#000';
+          m.shadowBlur = 14;
+          heroWrap.querySelectorAll('#hero p, section :is(h1, h2, p)').forEach(function(el) {
+            range.selectNodeContents(el);
+            Array.prototype.forEach.call(range.getClientRects(), function(r) {
+              for (var pass = 0; pass < 2; pass++) {
+                m.fillRect(r.left - base.left - 2, r.top - base.top, r.width + 4, r.height);
+              }
+            });
+          });
         }
 
         function mendAt(dist) {
@@ -267,26 +294,26 @@ title: Reparative Technology Lab
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.strokeStyle = 'rgba(102,69,69,' + alpha.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(255,255,255,' + (alpha * 1.3).toFixed(3) + ')';
             ctx.lineWidth   = 0.5 + e.lit * 0.95;
             ctx.stroke();
 
-            /* lasting kintsugi seam left by a click */
+            /* lasting white seam left by a click */
             if (e.shown > 0.01) {
               ctx.beginPath();
               ctx.moveTo(x1, y1);
               ctx.lineTo(x2, y2);
-              ctx.strokeStyle = 'rgba(176,124,52,' + (e.shown * (MEND_ALPHA + shimmer * 3)).toFixed(3) + ')';
+              ctx.strokeStyle = 'rgba(255,255,255,' + (e.shown * (MEND_ALPHA + shimmer * 3)).toFixed(3) + ')';
               ctx.lineWidth   = 0.6 + e.shown * 1.1;
               ctx.stroke();
             }
 
-            /* kintsugi gold shimmer for lit threads */
+            /* light shimmer for lit threads */
             if (e.lit > 0.07) {
               ctx.beginPath();
               ctx.moveTo(x1, y1);
               ctx.lineTo(x2, y2);
-              ctx.strokeStyle = 'rgba(193,149,88,' + ((e.lit - 0.07) * 0.16).toFixed(3) + ')';
+              ctx.strokeStyle = 'rgba(255,255,255,' + ((e.lit - 0.07) * 0.4).toFixed(3) + ')';
               ctx.lineWidth   = 0.55;
               ctx.stroke();
             }
@@ -308,21 +335,21 @@ title: Reparative Technology Lab
 
             ctx.beginPath();
             ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(102,69,69,' + Math.min(0.38, Math.max(0, alpha)).toFixed(3) + ')';
+            ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.38, Math.max(0, alpha)).toFixed(3) + ')';
             ctx.fill();
 
             n.shown += (n.mend - n.shown) * 0.06;
             if (n.shown > 0.01) {
               ctx.beginPath();
               ctx.arc(n.x, n.y, 1.4 + n.shown * 2, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(102,69,69,' + (n.shown * 0.75).toFixed(3) + ')';
+              ctx.fillStyle = 'rgba(255,255,255,' + (n.shown * 0.75).toFixed(3) + ')';
               ctx.fill();
             }
 
             if (mi > 0.18) {
               ctx.beginPath();
               ctx.arc(n.x, n.y, r * 3.0, 0, Math.PI * 2);
-              ctx.strokeStyle = 'rgba(193,149,88,' + ((mi - 0.18) * 0.13).toFixed(3) + ')';
+              ctx.strokeStyle = 'rgba(255,255,255,' + ((mi - 0.18) * 0.3).toFixed(3) + ')';
               ctx.lineWidth   = 0.65;
               ctx.stroke();
             }
@@ -333,9 +360,16 @@ title: Reparative Technology Lab
             var wv = waves[wi];
             ctx.beginPath();
             ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(193,149,88,' + (wv.a * 0.6).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(255,255,255,' + (wv.a * 0.6).toFixed(3) + ')';
             ctx.lineWidth   = 2;
             ctx.stroke();
+          }
+
+          /* ---- clear the area behind the text ---- */
+          if (mask.width) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.drawImage(mask, 0, 0);
+            ctx.globalCompositeOperation = 'source-over';
           }
         }
 
@@ -386,6 +420,8 @@ title: Reparative Technology Lab
         });
 
         resize();
+        /* line breaks move once the web fonts arrive */
+        if (document.fonts) { document.fonts.ready.then(buildMask); }
         requestAnimationFrame(loop);
       })();
       </script>
@@ -403,10 +439,10 @@ title: Reparative Technology Lab
 <div class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">
     <!-- Our Approach Section -->
     <section id="our-approach" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
-      <h1 class="text-[#664545] text-xl font-bold">Our Approach</h1>
+      <h1 class="text-[#2C2825] text-xl font-bold">Our Approach</h1>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
         <div class="lg:col-span-8">
-          <p class="text-[#2A2020] text-3xl leading-tight">
+          <p class="text-[#2C2825] text-3xl leading-tight">
             Our approach is to uncover how urban technologies formalize present-day outputs in ways that disconnect them from past wrongs — and, by doing so, to shift the work of creating urban technologies toward redress.
           </p>
         </div>
@@ -417,14 +453,14 @@ title: Reparative Technology Lab
     <section id="news" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:py-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-3">
-          <h1 class="text-[#664545] text-xl font-bold">News</h1>
+          <h1 class="text-[#2C2825] text-xl font-bold">News</h1>
         </div>
         <ul class="lg:col-span-9">
           {% assign news_items = site.data.news | sort: "date" | reverse %}
           {% for item in news_items %}
-            <li class="grid grid-cols-1 md:grid-cols-9 gap-1 md:gap-5 border-t border-[#BBBBBB] py-3">
+            <li class="grid grid-cols-1 md:grid-cols-9 gap-1 md:gap-5 border-t border-[#2C2825] py-3">
               <time class="md:col-span-2 text-gray-500 text-base" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time>
-              <div class="news-desc md:col-span-7 text-[#2A2020] text-lg leading-[1.25]">{{ item.desc | markdownify }}</div>
+              <div class="news-desc md:col-span-7 text-[#2C2825] text-lg leading-[1.25]">{{ item.desc | markdownify }}</div>
             </li>
           {% endfor %}
         </ul>
@@ -437,22 +473,22 @@ title: Reparative Technology Lab
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
         <!-- OUR WORK Title (3 columns) -->
         <div class="lg:col-span-3">
-          <h1 class="text-[#664545] text-xl font-bold  mb-3">Our Work</h1>
+          <h1 class="text-[#2C2825] text-xl font-bold  mb-3">Our Work</h1>
         
         
             <div class="relative">
-              <svg class="pointer-events-none absolute left-0 inset-y-0 my-auto text-[#664545]" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <svg class="pointer-events-none absolute left-0 inset-y-0 my-auto text-[#2C2825]" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
               </svg>
-              <input type="text" id="search-input" placeholder="Search..." class="w-full bg-transparent border-b border-[#AAA] text-[#2A2020] placeholder-gray-500 focus:outline-none focus:border-[#664545] pb-1 pt-1 pl-6" />
+              <input type="text" id="search-input" placeholder="Search..." class="w-full bg-transparent border-b border-[#AAA] text-[#2C2825] placeholder-gray-500 focus:outline-none focus:border-[#2C2825] pb-1 pt-1 pl-6" />
             </div>
             
         </div>
         
         <!-- Research Theme Filter (3 columns) -->
         <div class="lg:col-span-3">
-          <h3 class="text-[#664545] text-xl font-bold mb-3">By Research Theme</h3>
+          <h3 class="text-[#2C2825] text-xl font-bold mb-3">By Research Theme</h3>
           <div>
             {% for theme_hash in site.data.research_theme %}
               {% assign theme = theme_hash[1] %}
@@ -463,14 +499,14 @@ title: Reparative Technology Lab
                   {% assign theme_count = theme_count | plus: 1 %}
                 {% endif %}
               {% endfor %}
-              <button class="research-theme-btn text-left inline-block px-2 py-1 rounded-lg border border-[#BBBBBB] bg-[#FBFCF4] text-[#2A2020] text-sm font-medium mr-2 mb-1" data-theme="{{ theme_key }}"><span class="theme-title">{{ theme.title }}</span><span class="ml-1 text-[12px] opacity-70">({{ theme_count }})</span></button>
+              <button class="research-theme-btn text-left inline-block px-2 py-1 rounded-lg border border-[#BBBBBB] bg-[#FBFCF4] text-[#2C2825] text-sm font-medium mr-2 mb-1" data-theme="{{ theme_key }}"><span class="theme-title">{{ theme.title }}</span><span class="ml-1 text-[12px] opacity-70">({{ theme_count }})</span></button>
             {% endfor %}
           </div>
         </div>
         
         <!-- Tags Filter (3 columns) -->
         <div class="lg:col-span-6">
-          <h3 class="text-[#664545] text-xl font-bold mb-3">By Tags</h3>
+          <h3 class="text-[#2C2825] text-xl font-bold mb-3">By Tags</h3>
           <div>
             {% for tag_group in site.data.tags %}
               {% for tag in tag_group %}
@@ -481,7 +517,7 @@ title: Reparative Technology Lab
                       {% assign tag_count = tag_count | plus: 1 %}
                     {% endif %}
                   {% endfor %}
-                  <button class="tag-btn inline-block px-2 py-1 rounded-lg border border-[#BBBBBB] bg-[#FBFCF4] text-[#2A2020] text-sm font-medium mr-2 mb-1" data-tag="{{ tag }}">{{ tag }}<span class="ml-1 text-[12px] opacity-70">({{ tag_count }})</span></button>
+                  <button class="tag-btn inline-block px-2 py-1 rounded-lg border border-[#BBBBBB] bg-[#FBFCF4] text-[#2C2825] text-sm font-medium mr-2 mb-1" data-tag="{{ tag }}">{{ tag }}<span class="ml-1 text-[12px] opacity-70">({{ tag_count }})</span></button>
                 {% endif %}
               {% endfor %}
             {% endfor %}
@@ -504,7 +540,7 @@ title: Reparative Technology Lab
               </div>
             {% endif %}
             
-            <h3 class="text-[#2A2020] text-base md:text-xl font-bold mb-2 capitalize" style="line-height: 1.25;">
+            <h3 class="text-[#2C2825] text-base md:text-xl font-bold mb-2 capitalize" style="line-height: 1.25;">
               <a href="{{ url }}" class="hover:text-gray-500">{{ work.title }}</a>
             </h3>
             
@@ -514,7 +550,7 @@ title: Reparative Technology Lab
                 {% for theme_key in work.research_themes %}
                   {% assign theme = site.data.research_theme[theme_key] %}
                   {% if theme %}
-                    <span class="research-theme-btn inline-block px-2 py-1 rounded-lg border border-[#BBBBBB] bg-[#FBFCF4] text-[#2A2020] text-sm font-medium mr-2 mb-1">{{ theme.title }}</span>
+                    <span class="research-theme-btn inline-block px-2 py-1 rounded-lg border border-[#BBBBBB] bg-[#FBFCF4] text-[#2C2825] text-sm font-medium mr-2 mb-1">{{ theme.title }}</span>
                   {% endif %}
                 {% endfor %}
               </div>
@@ -533,11 +569,11 @@ title: Reparative Technology Lab
             {% if work.bibtex and work.bibtex.type == 'article' %}
               <div class="work-meta mb-2">
                 {% if work.publisher %}
-                  <p class="text-[#2A2020] text-sm">{{ work.publisher }}</p>
+                  <p class="text-[#2C2825] text-sm">{{ work.publisher }}</p>
                 {% endif %}
                 {% if work.doi %}
-                  <p class="text-[#2A2020] text-sm">
-                    <a href="https://doi.org/{{ work.doi }}" class="hover:text-[#2A2020] transition-colors" target="_blank">
+                  <p class="text-[#2C2825] text-sm">
+                    <a href="https://doi.org/{{ work.doi }}" class="hover:text-[#2C2825] transition-colors" target="_blank">
                       DOI: {{ work.doi }}
                     </a>
                   </p>
@@ -569,7 +605,7 @@ title: Reparative Technology Lab
     <section id="team" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
         <div class="lg:col-span-12">
-          <h1 class="text-[#664545] text-xl font-bold">Team</h1>
+          <h1 class="text-[#2C2825] text-xl font-bold">Team</h1>
         </div>
       </div>
       {% for person_hash in site.data.people %}
@@ -589,20 +625,20 @@ title: Reparative Technology Lab
             <!-- Name and Affiliation (4 columns on desktop, full width on mobile) -->
             <div class="lg:col-span-4">
               {% if person.url %}
-                <h3 class="text-[#2A2020] text-xl md:text-xl font-bold mb-2">
+                <h3 class="text-[#2C2825] text-xl md:text-xl font-bold mb-2">
                   <a href="{{person.url}}" class="hover:text-gray-500">{{person.first_name}} {{person.last_name}}</a>
                 </h3>
               {% else %}
-                <h3 class="text-[#2A2020] text-xl md:text-xl font-bold mb-2">{{person.first_name}} {{person.last_name}}</h3>
+                <h3 class="text-[#2C2825] text-xl md:text-xl font-bold mb-2">{{person.first_name}} {{person.last_name}}</h3>
               {% endif %}
-              <p class="team-title text-[#2A2020]">{{person.title}}</p>
+              <p class="team-title text-[#2C2825]">{{person.title}}</p>
               <p class="team-affiliation text-gray-500">{{person.affiliation}}</p>
             </div>
             
             <!-- Description (5 columns on desktop, full width on mobile) -->
             <div class="lg:col-span-5">
               {% if person.description %}
-                <div class="text-[#2A2020] text-lg leading-[1.25]" id="person-desc">
+                <div class="text-[#2C2825] text-lg leading-[1.25]" id="person-desc">
                   {{ person.description | markdownify }}
                 </div>
               {% endif %}
@@ -615,18 +651,15 @@ title: Reparative Technology Lab
     <!-- SVG duotone filter + CSS for work thumbnails -->
     <svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true" focusable="false">
       <defs>
-        <!-- Duotone mapping: shadows -> #614646 (primary), highlights -> #FBFCF4 (off-white) -->
-        <filter id="duotone-7655ea-fafcf3" color-interpolation-filters="sRGB">
+        <!-- Duotone mapping: shadows -> #2C2825 (charcoal), midtones -> #8C847F (warm gray), highlights -> #FBFCF4 (off-white) -->
+        <filter id="duotone-charcoal" color-interpolation-filters="sRGB">
           <!-- Convert to grayscale (luminance) -->
           <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" result="gray" />
-          <!-- Map grayscale to duotone colors by channel tables (black->#614646, white->#FBFCF4) -->
+          <!-- Map grayscale to the three colors by channel tables (black, mid-gray, white) -->
           <feComponentTransfer color-interpolation-filters="sRGB">
-            <!-- R channel: 0 -> 97/255 (0.380392), 1 -> 250/255 (0.980392) -->
-            <feFuncR type="table" tableValues="0.380392 0.980392" />
-            <!-- G channel: 0 -> 70/255 (0.274510), 1 -> 252/255 (0.988235) -->
-            <feFuncG type="table" tableValues="0.274510 0.988235" />
-            <!-- B channel: 0 -> 70/255 (0.274510), 1 -> 243/255 (0.952941) -->
-            <feFuncB type="table" tableValues="0.274510 0.952941" />
+            <feFuncR type="table" tableValues="0.172549 0.549020 0.984314" />
+            <feFuncG type="table" tableValues="0.156863 0.517647 0.988235" />
+            <feFuncB type="table" tableValues="0.145098 0.498039 0.956863" />
           </feComponentTransfer>
         </filter>
       </defs>
@@ -635,8 +668,8 @@ title: Reparative Technology Lab
     <style>
       /* Apply duotone filter only to main work thumbnails */
       .work img.w-full {
-        filter: url(#duotone-7655ea-fafcf3);
-        -webkit-filter: url(#duotone-7655ea-fafcf3);
+        filter: url(#duotone-charcoal);
+        -webkit-filter: url(#duotone-charcoal);
         /* Smoothly transition filter removal, radius changes, and transforms */
         transition: filter 220ms ease, -webkit-filter 220ms ease, border-radius 420ms ease, transform 220ms ease;
         /* Hint to browser about upcoming transforms for better performance */
@@ -670,8 +703,8 @@ title: Reparative Technology Lab
       /* Team / person photos (no zoom on hover) */
       /* Target the team section images rendered as `w-full rounded-full` */
       #team img.w-full {
-        filter: url(#duotone-7655ea-fafcf3);
-        -webkit-filter: url(#duotone-7655ea-fafcf3);
+        filter: url(#duotone-charcoal);
+        -webkit-filter: url(#duotone-charcoal);
         transition: filter 220ms ease;
         will-change: filter;
         backface-visibility: hidden;
@@ -813,10 +846,10 @@ title: Reparative Technology Lab
     <section class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-3 mb-4 lg:mb-0">
-          <h2 class="text-[#664545] text-xl md:text-2xl font-bold">Interested in joining?</h2>
+          <h2 class="text-[#2C2825] text-xl md:text-2xl font-bold">Interested in joining?</h2>
         </div>
         <div class="lg:col-span-6">
-          <p class="text-[#2A2020] text-lg leading-[1.25]">We're always looking for passionate researchers and collaborators who share our vision for urban justice and technology. <a href="mailto:wyso@umich.edu" class="underline">Get in touch</a> to learn more about opportunities.</p>
+          <p class="text-[#2C2825] text-lg leading-[1.25]">We're always looking for passionate researchers and collaborators who share our vision for urban justice and technology. <a href="mailto:wyso@umich.edu" class="underline">Get in touch</a> to learn more about opportunities.</p>
         </div>
       </div>
     </section>

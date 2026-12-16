@@ -66,6 +66,10 @@ body {
 #site-header.is-shrunk {
   padding-top: 0.5rem; /* ~py-2 equivalent */
   padding-bottom: 0.5rem;
+  background-color: #2C2825; /* still over the dark hero */
+}
+
+#site-header.is-shrunk.fixed {
   background-color: #FBFCF4;
 }
 
@@ -137,19 +141,19 @@ body {
 /* Active state for research theme and tag filter buttons */
 .research-theme-btn.selected,
 .tag-btn.selected {
-  @apply border-[#664545] bg-[#664545] text-[#FFF];
+  @apply border-[#2C2825] bg-[#2C2825] text-[#FFF];
 }
 
 /* Inactive state (default) */
 .research-theme-btn,
 .tag-btn {
-  @apply border-[#BBBBBB] bg-[#FBFCF4] text-[#2A2020];
+  @apply border-[#BBBBBB] bg-[#FBFCF4] text-[#2C2825];
 }
 
 /* Hover effect when not selected */
 .research-theme-btn:not(.selected):hover,
 .tag-btn:not(.selected):hover {
-  @apply border-[#664545] bg-[#FFFFFF] text-[#2A2020] transition-colors;
+  @apply border-[#2C2825] bg-[#FFFFFF] text-[#2C2825] transition-colors;
 }
 
 /* People layout styles */
@@ -227,4 +231,23 @@ body {
 /* Links inside news items */
 .news-desc a {
   text-decoration: underline;
+}
+
+/* Accent underlines */
+.news-desc a,
+#primary-nav a:hover,
+.work h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: #2C2825;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* on the dark hero a dark underline would vanish */
+#site-header:not(.fixed) #primary-nav a:hover {
+  text-decoration-color: #FFF;
+}
+
+#search-input:focus {
+  border-color: #2C2825;
 }
