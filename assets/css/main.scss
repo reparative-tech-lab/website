@@ -238,14 +238,14 @@ body {
 #primary-nav a:hover,
 .work h3 a:hover {
   text-decoration: underline;
-  text-decoration-color: #2C2825;
-  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(44, 40, 37, 0.35);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 /* on the dark hero a dark underline would vanish */
 #site-header:not(.fixed) #primary-nav a:hover {
-  text-decoration-color: #FFF;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
 }
 
 #search-input:focus {

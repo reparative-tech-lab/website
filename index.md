@@ -6,7 +6,7 @@ title: Reparative Technology Lab
 
 <div class="bg-[#2C2825]">
 
-  <div class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">
+  <div class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">
     <div id="hero-wrap" class="relative w-full">
 
       <!-- Image Background -->
@@ -41,9 +41,9 @@ title: Reparative Technology Lab
 
       <!-- Header over Image -->
       <header id="site-header" class="sticky top-0 left-0 w-full z-20 bg-transparent text-white py-6">
-          <div id="site-header-inner" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">   
+          <div id="site-header-inner" class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">   
 
-            <div id="site-header-inner-fixed" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">   
+            <div id="site-header-inner-fixed" class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">   
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 md:pb-0 lg:pb-0">
                   <div class="lg:col-span-6 flex items-center justify-between">
@@ -76,7 +76,7 @@ title: Reparative Technology Lab
             </div>
       </header>
       <!-- Hero Section -->
-      <div id="hero" class="relative z-10 w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-5 md:py-10">
+      <div id="hero" class="relative z-10 w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-5 md:py-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-7">
             <p class="text-white text-3xl md:text-4xl">
@@ -87,7 +87,7 @@ title: Reparative Technology Lab
       </div>
 
       <!-- Research Theme Section -->
-      <section class="relative z-10 w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:pt-8 md:pb-10">
+      <section class="relative z-10 w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:pt-8 md:pb-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-2">
           <div class="lg:col-span-12">
             <h1 class="text-white text-xl font-bold">Research Themes</h1>
@@ -436,9 +436,9 @@ title: Reparative Technology Lab
 
 
     
-<div class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">
+<div class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem]">
     <!-- Our Approach Section -->
-    <section id="our-approach" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
+    <section id="our-approach" class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
       <h1 class="text-[#2C2825] text-xl font-bold">Our Approach</h1>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
         <div class="lg:col-span-8">
@@ -450,7 +450,7 @@ title: Reparative Technology Lab
     </section>
 
     <!-- News Section (edit _data/news.yml to update) -->
-    <section id="news" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:py-8">
+    <section id="news" class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:py-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-3">
           <h1 class="text-[#2C2825] text-xl font-bold">News</h1>
@@ -458,7 +458,7 @@ title: Reparative Technology Lab
         <ul class="lg:col-span-9">
           {% assign news_items = site.data.news | sort: "date" | reverse %}
           {% for item in news_items %}
-            <li class="grid grid-cols-1 md:grid-cols-9 gap-1 md:gap-5 border-t border-[#2C2825] py-3">
+            <li class="grid grid-cols-1 md:grid-cols-9 gap-1 md:gap-5 border-t border-[#2C2825]/20 py-3">
               <time class="md:col-span-2 text-gray-500 text-base" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time>
               <div class="news-desc md:col-span-7 text-[#2C2825] text-lg leading-[1.25]">{{ item.desc | markdownify }}</div>
             </li>
@@ -468,7 +468,7 @@ title: Reparative Technology Lab
     </section>
 
     <!-- Our Work Section -->
-    <section id="our-work" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:py-8">
+    <section id="our-work" class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-6 md:py-8">
     <!-- Title and Filter Row -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
         <!-- OUR WORK Title (3 columns) -->
@@ -602,7 +602,7 @@ title: Reparative Technology Lab
 
     
     <!-- Team Section -->
-    <section id="team" class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
+    <section id="team" class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
         <div class="lg:col-span-12">
           <h1 class="text-[#2C2825] text-xl font-bold">Team</h1>
@@ -754,7 +754,7 @@ title: Reparative Technology Lab
           }
 
           // when below hero-wrap bottom, switch to fixed (sticky within hero might release at its boundary)
-          var containerClasses = ['w-full','px-3','sm:px-6','md:px-8','lg:px-10','xl:px-12','2xl:px-16','3xl:px-24','4xl:px-32','mx-auto','max-w-[92rem]','2xl:max-w-[110rem]','3xl:max-w-[128rem]','4xl:max-w-[144rem]'];
+          var containerClasses = ['w-full','px-1.5','sm:px-6','md:px-8','lg:px-10','xl:px-12','2xl:px-16','3xl:px-24','4xl:px-32','mx-auto','max-w-[92rem]','2xl:max-w-[110rem]','3xl:max-w-[128rem]','4xl:max-w-[144rem]'];
           // switch where the sticky header would otherwise start sliding away
           if (scrollY + 1 >= heroWrapBottom - header.offsetHeight) {
             header.classList.add('fixed');
@@ -843,13 +843,13 @@ title: Reparative Technology Lab
     </script>
 
     <!-- Interested in Joining Section -->
-    <section class="w-full px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
+    <section class="w-full px-1.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 mx-auto max-w-[92rem] 2xl:max-w-[110rem] 3xl:max-w-[128rem] 4xl:max-w-[144rem] py-8 md:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-3 mb-4 lg:mb-0">
           <h2 class="text-[#2C2825] text-xl md:text-2xl font-bold">Interested in joining?</h2>
         </div>
         <div class="lg:col-span-6">
-          <p class="text-[#2C2825] text-lg leading-[1.25]">We're always looking for passionate researchers and collaborators who share our vision for urban justice and technology. <a href="mailto:wyso@umich.edu" class="underline">Get in touch</a> to learn more about opportunities.</p>
+          <p class="text-[#2C2825] text-lg leading-[1.25]">We're always looking for passionate researchers and collaborators who share our vision for urban justice and technology. <a href="mailto:wyso@umich.edu" class="underline decoration-[#2C2825]/35 underline-offset-[3px]">Get in touch</a> to learn more about opportunities.</p>
         </div>
       </div>
     </section>
