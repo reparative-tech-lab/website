@@ -138,22 +138,32 @@ body {
   }
 }
 
-/* Active state for research theme and tag filter buttons */
+/* Filter button states. Plain CSS rather than @apply, so they still work if
+   the stylesheet is served without going through PostCSS. */
 .research-theme-btn.selected,
 .tag-btn.selected {
-  @apply border-[#2C2825] bg-[#2C2825] text-[#FFF];
+  border-color: #2C2825;
+  background-color: #2C2825;
+  color: #FFF;
 }
 
 /* Inactive state (default) */
 .research-theme-btn,
 .tag-btn {
-  @apply border-[#BBBBBB] bg-[#FBFCF4] text-[#2C2825];
+  border-color: #BBBBBB;
+  background-color: #FBFCF4;
+  color: #2C2825;
 }
 
-/* Hover effect when not selected */
-.research-theme-btn:not(.selected):hover,
-.tag-btn:not(.selected):hover {
-  @apply border-[#2C2825] bg-[#FFFFFF] text-[#2C2825] transition-colors;
+/* Hover effect when not selected; skipped on touch screens, where hover sticks after a tap */
+@media (hover: hover) {
+  .research-theme-btn:not(.selected):hover,
+  .tag-btn:not(.selected):hover {
+    border-color: #2C2825;
+    background-color: #FFFFFF;
+    color: #2C2825;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
 }
 
 /* People layout styles */
