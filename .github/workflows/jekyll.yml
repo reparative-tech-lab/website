@@ -54,6 +54,13 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Check that PostCSS processed the stylesheet
+        # The PostCSS plugin does not fail the build when PostCSS itself fails
+        run: |
+          if grep -nE '^[[:space:]]*@(tailwind|apply) ' _site/assets/css/main.css; then
+            echo "main.css still has unprocessed directives"
+            exit 1
+          fi
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
